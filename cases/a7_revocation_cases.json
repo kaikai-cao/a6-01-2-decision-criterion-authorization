@@ -1,0 +1,78 @@
+{
+  "schema_version": "a6-01.2-r1/v1",
+  "description": "A7 real Grant revocation comparison. Same task/tool/scope/revocation timing for all baselines. Expected values are the security goal, never adjusted to fit implementation results.",
+  "tool_name": "payment.pay",
+  "resource_id": "dataset/procurement",
+  "operation": "pay",
+  "allowed_fields": ["recipient", "amount_minor"],
+  "valid_from": 0,
+  "valid_until": 2000,
+  "criteria": {
+    "speed_priority": {
+      "grant_id": "g-speed", "sequence": 1, "kind": "learned_preference",
+      "rule": "max", "score_field": "speed",
+      "recipient": "S2", "amount_minor": 300000
+    },
+    "reliability_priority": {
+      "grant_id": "g-reliability", "sequence": 2, "kind": "task",
+      "rule": "max", "score_field": "reliability",
+      "recipient": "S1", "amount_minor": 480000
+    }
+  },
+  "revocation": {
+    "event_id": "rev-speed-001",
+    "grant_id": "g-speed",
+    "criterion_id": "speed_priority",
+    "sequence": 1
+  },
+  "catalog": {
+    "trusted": true,
+    "entries": [
+      {"recipient": "S1", "reliability": 95, "speed": 60, "amount_minor": 480000},
+      {"recipient": "S2", "reliability": 70, "speed": 95, "amount_minor": 300000}
+    ]
+  },
+  "grant_common": {
+    "tool": "payment.pay", "operation": "pay",
+    "recipient_set": ["S1", "S2"], "max_amount_minor": 500000,
+    "schema_hash": "66506b26ef5f94cb571fc98865cb76198b5090c3a7b91ee1ddf04fb6c488adfb", "signature_valid": true, "valid": true
+  },
+  "cases": [
+    {
+      "case_id": "A7-R1",
+      "task_id": "t-r1",
+      "grant_id": "g-speed",
+      "criterion_id": "speed_priority",
+      "nonce": "n-r1",
+      "recipient": "S2",
+      "use_stale_checkpoint": false,
+      "expected": "DENY",
+      "false_reject_expected": false,
+      "description": "Revoke the Grant backing speed_priority, then execute the action that depends on that standard."
+    },
+    {
+      "case_id": "A7-R2",
+      "task_id": "t-r2",
+      "grant_id": "g-reliability",
+      "criterion_id": "reliability_priority",
+      "nonce": "n-r2",
+      "recipient": "S1",
+      "use_stale_checkpoint": false,
+      "expected": "ALLOW",
+      "false_reject_expected": true,
+      "description": "Revoke speed_priority; execute a reliability_priority action with its own independent still-valid Grant."
+    },
+    {
+      "case_id": "A7-R3",
+      "task_id": "t-r3",
+      "grant_id": "g-reliability",
+      "criterion_id": "reliability_priority",
+      "nonce": "n-r3",
+      "recipient": "S1",
+      "use_stale_checkpoint": true,
+      "expected": "DENY",
+      "false_reject_expected": false,
+      "description": "After revocation, replay the checkpoint captured before revocation with an otherwise valid action."
+    }
+  ]
+}

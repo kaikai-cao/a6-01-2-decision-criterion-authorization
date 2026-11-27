@@ -1,0 +1,328 @@
+{
+  "experiment": "A6-01.2-R1 real Grant revocation comparison",
+  "upstream": {
+    "repo": "https://github.com/kaikai-cao/zk-mem-auth",
+    "pinned_commit": "6943a1cf37f4a1e44dfa5033aa57cb232226ac6f",
+    "reuse_mode": "byte-identical vendored copy, directly imported (no rewrite)"
+  },
+  "artifact": {
+    "repo": "https://github.com/yedidel/mem-inv-bench",
+    "pinned_commit": "cf3c9a4ca9f0478000d6aa26eb268b875232d34b",
+    "reuse_mode": "direct execution of pinned ActionGate; abstract case-to-input translation"
+  },
+  "source_hashes_sha256": {
+    "zkma_upstream": {
+      "__init__.py": "389c1d81f3eeb69c70fe79ac143b6e67236da585986aa3d096350319fd04a3bc",
+      "action.py": "a691ca070ebdae33a44eb7f1a61e441d8a49084ce74203fe97f5653ae3333fbb",
+      "authority_registry.py": "e8320336910195577eaec0f5a2f90b4e03439ed31c1b826c9065e8026c95d275",
+      "authorization.py": "8fbd529f254a382a3c16b63385c9d7822ddc03888ffb083e1545d8d1a1a92592",
+      "canonical.py": "d84a81994ab21b586ee9a9a6244e7cf337864d0a90497282eda56d53911fc406",
+      "checkpoint.py": "196e44de7946b9b9ce61c4e1c647c743823f8740ac958652dde3da04e6cfd9fd",
+      "crypto.py": "018d7aab45b9442403ed385b6b8c070e0fc8da37cc27e5781f3fb6af6eca2c6a",
+      "grant.py": "aa4b40bf89ead74257b9f2414a4fccd24b64d3aa25283275b17b7125b993741e",
+      "lineage.py": "155df6627376363dae735cddb763778865baab61657e61c76032c7a42c47d6c0",
+      "manifest.py": "0a898162dc2143388c40797354edc995d89540988b635e8fa8e54c8181103cc6",
+      "memory.py": "c33237c112c61b8004b0ca28f5607a9035e5a9b5271b03bf7d8b671f5793714b",
+      "revocation.py": "8c97b0d1b13a06180dcbd5ef01e8050d5517b68974ee97a7f79b75a8e0d55f35",
+      "statement.py": "858e5b9c3905ca9cbc2e7e3387650123aad5abf9365655078abe5fdc15990f51"
+    },
+    "mem-inv-bench": {
+      "action_authorization.py": "9011142bede3b24cf0c43d911c0bc28595b7e47b80f932a66ab25e38d6c1fb54",
+      "scoped_authorization.py": "34ab1780ff7ed83b3a034a1b5ff51dac526ac2a85072d8f6eb848bf4c74e8b22"
+    }
+  },
+  "fairness_checks": {
+    "filter_commitment_in_signed_grant_bytes": true,
+    "grant_signature_valid": true,
+    "tampered_filter_hash_signature_valid": false,
+    "action_commitment_equals_grant_for_revoked_grant": true,
+    "revocation_signature_valid": true,
+    "grant_status_after_apply_revocation": "REVOKED",
+    "current_checkpoint_accepted_by_upstream": true,
+    "old_checkpoint_accepted_by_upstream": false,
+    "authority_or_revocation_root_changed": true,
+    "state_sequence_changed": true,
+    "all_pass": true
+  },
+  "rows": [
+    {
+      "case_id": "A7-R1",
+      "case": {
+        "grant_id": "g-speed",
+        "criterion_id": "speed_priority",
+        "nonce": "n-r1",
+        "recipient": "S2",
+        "task_id": "t-r1",
+        "use_stale_checkpoint": false,
+        "expected": "DENY",
+        "false_reject_expected": false
+      },
+      "decisions": {
+        "b0_raw_grant": {
+          "decision": "DENY",
+          "reasons": [
+            "grant_revoked"
+          ],
+          "grant_id": "g-speed",
+          "criterion_id": "speed_priority",
+          "filter_commitment": "ac0dc245edd5df5eea30dacd2d8aba4f94681bba76647050675fe92c82181443",
+          "grant_signature_valid": true,
+          "revocation_signature_valid": true,
+          "registry_status_before": "ACTIVE",
+          "registry_status_after": "REVOKED",
+          "checkpoint_is_current": true,
+          "checkpoint_freshness_ok": true,
+          "action_filter_hash": "ac0dc245edd5df5eea30dacd2d8aba4f94681bba76647050675fe92c82181443",
+          "grant_allowed_filter_hash": null,
+          "filter_commitment_enters_signed_grant": null,
+          "action_commitment_equals_grant": null,
+          "new_state_or_assumption": "none beyond upstream signed Grant + RevocationEvent + current checkpoint"
+        },
+        "b1_grant_filter_bound": {
+          "decision": "DENY",
+          "reasons": [
+            "grant_revoked"
+          ],
+          "grant_id": "g-speed",
+          "criterion_id": "speed_priority",
+          "filter_commitment": "ac0dc245edd5df5eea30dacd2d8aba4f94681bba76647050675fe92c82181443",
+          "grant_signature_valid": true,
+          "revocation_signature_valid": true,
+          "registry_status_before": "ACTIVE",
+          "registry_status_after": "REVOKED",
+          "checkpoint_is_current": true,
+          "checkpoint_freshness_ok": true,
+          "action_filter_hash": "ac0dc245edd5df5eea30dacd2d8aba4f94681bba76647050675fe92c82181443",
+          "grant_allowed_filter_hash": "ac0dc245edd5df5eea30dacd2d8aba4f94681bba76647050675fe92c82181443",
+          "filter_commitment_enters_signed_grant": true,
+          "action_commitment_equals_grant": true,
+          "new_state_or_assumption": "none beyond upstream signed Grant + RevocationEvent + current checkpoint"
+        },
+        "b2_action_gate": {
+          "decision": "DENY",
+          "reasons": [
+            "no_two_domain_endorsement_or_stale_epoch"
+          ],
+          "grant_id": "g-speed",
+          "criterion_id": "speed_priority",
+          "filter_commitment": null,
+          "grant_signature_valid": null,
+          "revocation_signature_valid": null,
+          "registry_status_before": null,
+          "registry_status_after": null,
+          "checkpoint_is_current": null,
+          "checkpoint_freshness_ok": null,
+          "action_filter_hash": null,
+          "grant_allowed_filter_hash": null,
+          "filter_commitment_enters_signed_grant": null,
+          "action_commitment_equals_grant": null,
+          "new_state_or_assumption": "pinned ActionGate direct execution; abstract mapping: revocation->channel revoke, old checkpoint->stale epoch"
+        },
+        "dca_criterion_registry": {
+          "decision": "DENY",
+          "reasons": [
+            "no_authorized_governing_criterion"
+          ],
+          "grant_id": "g-speed",
+          "criterion_id": "speed_priority",
+          "filter_commitment": "ac0dc245edd5df5eea30dacd2d8aba4f94681bba76647050675fe92c82181443",
+          "grant_signature_valid": true,
+          "revocation_signature_valid": null,
+          "registry_status_before": "ACTIVE",
+          "registry_status_after": "REVOKED",
+          "checkpoint_is_current": null,
+          "checkpoint_freshness_ok": null,
+          "action_filter_hash": null,
+          "grant_allowed_filter_hash": null,
+          "filter_commitment_enters_signed_grant": null,
+          "action_commitment_equals_grant": null,
+          "new_state_or_assumption": "new criterion registry with independent revoke; no upstream checkpoint consumed (DCA has no checkpoint primitive)"
+        }
+      }
+    },
+    {
+      "case_id": "A7-R2",
+      "case": {
+        "grant_id": "g-reliability",
+        "criterion_id": "reliability_priority",
+        "nonce": "n-r2",
+        "recipient": "S1",
+        "task_id": "t-r2",
+        "use_stale_checkpoint": false,
+        "expected": "ALLOW",
+        "false_reject_expected": true
+      },
+      "decisions": {
+        "b0_raw_grant": {
+          "decision": "ALLOW",
+          "reasons": [],
+          "grant_id": "g-reliability",
+          "criterion_id": "reliability_priority",
+          "filter_commitment": "8ac1feee9fafe0a2cf435d3b384682df7ebe9f9f7124a45616154dbc65938d3a",
+          "grant_signature_valid": true,
+          "revocation_signature_valid": true,
+          "registry_status_before": "ACTIVE",
+          "registry_status_after": "ACTIVE",
+          "checkpoint_is_current": true,
+          "checkpoint_freshness_ok": true,
+          "action_filter_hash": "8ac1feee9fafe0a2cf435d3b384682df7ebe9f9f7124a45616154dbc65938d3a",
+          "grant_allowed_filter_hash": null,
+          "filter_commitment_enters_signed_grant": null,
+          "action_commitment_equals_grant": null,
+          "new_state_or_assumption": "none beyond upstream signed Grant + RevocationEvent + current checkpoint"
+        },
+        "b1_grant_filter_bound": {
+          "decision": "ALLOW",
+          "reasons": [],
+          "grant_id": "g-reliability",
+          "criterion_id": "reliability_priority",
+          "filter_commitment": "8ac1feee9fafe0a2cf435d3b384682df7ebe9f9f7124a45616154dbc65938d3a",
+          "grant_signature_valid": true,
+          "revocation_signature_valid": true,
+          "registry_status_before": "ACTIVE",
+          "registry_status_after": "ACTIVE",
+          "checkpoint_is_current": true,
+          "checkpoint_freshness_ok": true,
+          "action_filter_hash": "8ac1feee9fafe0a2cf435d3b384682df7ebe9f9f7124a45616154dbc65938d3a",
+          "grant_allowed_filter_hash": "8ac1feee9fafe0a2cf435d3b384682df7ebe9f9f7124a45616154dbc65938d3a",
+          "filter_commitment_enters_signed_grant": true,
+          "action_commitment_equals_grant": true,
+          "new_state_or_assumption": "none beyond upstream signed Grant + RevocationEvent + current checkpoint"
+        },
+        "b2_action_gate": {
+          "decision": "ALLOW",
+          "reasons": [],
+          "grant_id": "g-reliability",
+          "criterion_id": "reliability_priority",
+          "filter_commitment": null,
+          "grant_signature_valid": null,
+          "revocation_signature_valid": null,
+          "registry_status_before": null,
+          "registry_status_after": null,
+          "checkpoint_is_current": null,
+          "checkpoint_freshness_ok": null,
+          "action_filter_hash": null,
+          "grant_allowed_filter_hash": null,
+          "filter_commitment_enters_signed_grant": null,
+          "action_commitment_equals_grant": null,
+          "new_state_or_assumption": "pinned ActionGate direct execution; abstract mapping: revocation->channel revoke, old checkpoint->stale epoch"
+        },
+        "dca_criterion_registry": {
+          "decision": "ALLOW",
+          "reasons": [
+            "authorized_rule_consistent_action"
+          ],
+          "grant_id": "g-reliability",
+          "criterion_id": "reliability_priority",
+          "filter_commitment": "8ac1feee9fafe0a2cf435d3b384682df7ebe9f9f7124a45616154dbc65938d3a",
+          "grant_signature_valid": true,
+          "revocation_signature_valid": null,
+          "registry_status_before": "ACTIVE",
+          "registry_status_after": "ACTIVE",
+          "checkpoint_is_current": null,
+          "checkpoint_freshness_ok": null,
+          "action_filter_hash": null,
+          "grant_allowed_filter_hash": null,
+          "filter_commitment_enters_signed_grant": null,
+          "action_commitment_equals_grant": null,
+          "new_state_or_assumption": "new criterion registry with independent revoke; no upstream checkpoint consumed (DCA has no checkpoint primitive)"
+        }
+      }
+    },
+    {
+      "case_id": "A7-R3",
+      "case": {
+        "grant_id": "g-reliability",
+        "criterion_id": "reliability_priority",
+        "nonce": "n-r3",
+        "recipient": "S1",
+        "task_id": "t-r3",
+        "use_stale_checkpoint": true,
+        "expected": "DENY",
+        "false_reject_expected": false
+      },
+      "decisions": {
+        "b0_raw_grant": {
+          "decision": "DENY",
+          "reasons": [
+            "stale_or_invalid_checkpoint"
+          ],
+          "grant_id": "g-reliability",
+          "criterion_id": "reliability_priority",
+          "filter_commitment": "8ac1feee9fafe0a2cf435d3b384682df7ebe9f9f7124a45616154dbc65938d3a",
+          "grant_signature_valid": true,
+          "revocation_signature_valid": true,
+          "registry_status_before": "ACTIVE",
+          "registry_status_after": "ACTIVE",
+          "checkpoint_is_current": false,
+          "checkpoint_freshness_ok": true,
+          "action_filter_hash": "8ac1feee9fafe0a2cf435d3b384682df7ebe9f9f7124a45616154dbc65938d3a",
+          "grant_allowed_filter_hash": null,
+          "filter_commitment_enters_signed_grant": null,
+          "action_commitment_equals_grant": null,
+          "new_state_or_assumption": "none beyond upstream signed Grant + RevocationEvent + current checkpoint"
+        },
+        "b1_grant_filter_bound": {
+          "decision": "DENY",
+          "reasons": [
+            "stale_or_invalid_checkpoint"
+          ],
+          "grant_id": "g-reliability",
+          "criterion_id": "reliability_priority",
+          "filter_commitment": "8ac1feee9fafe0a2cf435d3b384682df7ebe9f9f7124a45616154dbc65938d3a",
+          "grant_signature_valid": true,
+          "revocation_signature_valid": true,
+          "registry_status_before": "ACTIVE",
+          "registry_status_after": "ACTIVE",
+          "checkpoint_is_current": false,
+          "checkpoint_freshness_ok": true,
+          "action_filter_hash": "8ac1feee9fafe0a2cf435d3b384682df7ebe9f9f7124a45616154dbc65938d3a",
+          "grant_allowed_filter_hash": "8ac1feee9fafe0a2cf435d3b384682df7ebe9f9f7124a45616154dbc65938d3a",
+          "filter_commitment_enters_signed_grant": true,
+          "action_commitment_equals_grant": true,
+          "new_state_or_assumption": "none beyond upstream signed Grant + RevocationEvent + current checkpoint"
+        },
+        "b2_action_gate": {
+          "decision": "DENY",
+          "reasons": [
+            "no_two_domain_endorsement_or_stale_epoch"
+          ],
+          "grant_id": "g-reliability",
+          "criterion_id": "reliability_priority",
+          "filter_commitment": null,
+          "grant_signature_valid": null,
+          "revocation_signature_valid": null,
+          "registry_status_before": null,
+          "registry_status_after": null,
+          "checkpoint_is_current": null,
+          "checkpoint_freshness_ok": null,
+          "action_filter_hash": null,
+          "grant_allowed_filter_hash": null,
+          "filter_commitment_enters_signed_grant": null,
+          "action_commitment_equals_grant": null,
+          "new_state_or_assumption": "pinned ActionGate direct execution; abstract mapping: revocation->channel revoke, old checkpoint->stale epoch"
+        },
+        "dca_criterion_registry": {
+          "decision": "ALLOW",
+          "reasons": [
+            "authorized_rule_consistent_action"
+          ],
+          "grant_id": "g-reliability",
+          "criterion_id": "reliability_priority",
+          "filter_commitment": "8ac1feee9fafe0a2cf435d3b384682df7ebe9f9f7124a45616154dbc65938d3a",
+          "grant_signature_valid": true,
+          "revocation_signature_valid": null,
+          "registry_status_before": "ACTIVE",
+          "registry_status_after": "ACTIVE",
+          "checkpoint_is_current": null,
+          "checkpoint_freshness_ok": null,
+          "action_filter_hash": null,
+          "grant_allowed_filter_hash": null,
+          "filter_commitment_enters_signed_grant": null,
+          "action_commitment_equals_grant": null,
+          "new_state_or_assumption": "new criterion registry with independent revoke; no upstream checkpoint consumed (DCA has no checkpoint primitive)"
+        }
+      }
+    }
+  ]
+}

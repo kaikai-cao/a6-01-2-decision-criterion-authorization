@@ -1,0 +1,17 @@
+test_b1_reasons_match_mechanism (test_a7_upstream_revocation.TestCaseOutcomes.test_b1_reasons_match_mechanism) ... ok
+test_r1_all_deny (test_a7_upstream_revocation.TestCaseOutcomes.test_r1_all_deny) ... ok
+test_r2_all_allow_no_false_rejection (test_a7_upstream_revocation.TestCaseOutcomes.test_r2_all_allow_no_false_rejection) ... ok
+test_r3_baselines_deny (test_a7_upstream_revocation.TestCaseOutcomes.test_r3_baselines_deny) ... ok
+test_r3_dca_gap_recorded_not_hidden (test_a7_upstream_revocation.TestCaseOutcomes.test_r3_dca_gap_recorded_not_hidden) ... ok
+test_same_input_for_b1_and_dca (test_a7_upstream_revocation.TestCaseOutcomes.test_same_input_for_b1_and_dca) ... ok
+test_all_fairness_checks_pass (test_a7_upstream_revocation.TestFairness.test_all_fairness_checks_pass) ... ok
+test_filter_commitment_enters_signed_grant (test_a7_upstream_revocation.TestFairness.test_filter_commitment_enters_signed_grant) ... ok
+test_revocation_is_real_and_old_checkpoint_fails (test_a7_upstream_revocation.TestFairness.test_revocation_is_real_and_old_checkpoint_fails) ... ok
+test_pinned_commit_recorded (test_a7_upstream_revocation.TestUpstreamPinnedSource.test_pinned_commit_recorded) ... ok
+test_upstream_modules_are_real (test_a7_upstream_revocation.TestUpstreamPinnedSource.test_upstream_modules_are_real) ... ok
+test_vendored_source_hashes_match_recorded (test_a7_upstream_revocation.TestUpstreamPinnedSource.test_vendored_source_hashes_match_recorded) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.007s
+
+OK

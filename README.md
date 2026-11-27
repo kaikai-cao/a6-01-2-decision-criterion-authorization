@@ -18,6 +18,17 @@ PYTHONPATH="." python experiments/run_experiment.py
 - `experiments/run_experiment.py` — 执行与自检查。
 - `A6_01_2_REPORT.md` — 三问回答、对照表、独占正确性统计（0/10）与最终判定。
 
+## A6-01.2-R1：真实 Grant 撤销对照（本轮新增，A6 归档）
+
+见 `A7_REVOCATION_AUDIT.md`。直接复用固定提交 `6943a1c` 的上游 `zk-mem-auth`（逐字节复制到 `vendor/zkma_upstream/`，未重写撤销模块），对照真实签名 Grant + 真实 `RevocationEvent` + 真实 `checkpoint` 与 DCA 独立 registry。
+
+```
+PYTHONPATH=".;vendor;vendor/mem-inv-bench" python experiments/a7_revocation_comparison.py
+PYTHONPATH=".;vendor;vendor/mem-inv-bench" python -m unittest discover -s tests -v
+```
+
+结果：B1 在 R1/R2/R3 全部达预期（DENY/ALLOW/DENY），DCA 在 R3 因无 checkpoint 原语而 ALLOW（差异原样保留，不修改预期）。**最终 NO-GO**，A6 研究线归档，不追加 A6-01.3。
+
 ## 重要口径
 
 1. `declared_criterion` 是**动作字段/可验证声明**，不是模型内部因果的 oracle。DCA 不观察推理，只验证"声明已授权 + 与动作一致"。
